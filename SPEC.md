@@ -5,7 +5,7 @@
 - **项目名称**：LINN 面部歪斜评估系统 专业版
 - **项目定位**：面向内部评估师的真假大小脸商用评估系统
 - **配色方案**：绿色系 + 紫色系（专业风格）
-- **联系方式**：WeChat: LinnChang2017 / ins: Linn_Aesthetic
+- **联系方式**：WeChat: LinnChang2017 / ins: LinnYing_Aesthetic
 - **数据存储**：Airtable（免费层）
 
 ---
