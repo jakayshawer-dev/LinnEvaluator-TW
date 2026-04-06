@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>面部偏斜基准 - LINN 面部歪斜評估系统</title>
+  <title>面部偏斜基準 - LINN 面部歪斜評估系統</title>
   <style>
     :root {
       --green-primary: #2E7D32; --green-light: #4CAF50; --green-bg: #E8F5E9;
@@ -96,69 +96,69 @@
 <body>
 
 <div class="progress-bar">
-  <div class="step">步骤 3/5</div>
+  <div class="step">步驟 3/5</div>
   <div class="progress-dots">
     <div class="dot done">✓</div><div class="dot done">✓</div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
   </div>
-  <div class="title">面部偏斜基准</div>
+  <div class="title">面部偏斜基準</div>
 </div>
 
-<div class="auto-save-badge" id="saveBadge">✓ 已自动儲存</div>
+<div class="auto-save-badge" id="saveBadge">✓ 已自動儲存</div>
 
 <div class="container">
 
   <div class="info-banner">
-    💡 <strong>目的：</strong>综合以下5项指标，判断面部的整体主偏斜方向。<br>
-    该方向将作为后续假性評估中 D字段（是否与面部偏斜一致）的判断依据。
+    💡 <strong>目的：</strong>綜合以下5項指標，判斷面部的整體主偏斜方向。<br>
+    該方向將作為後續假性評估中 D欄位（是否與面部偏斜一致）的判斷依據。
   </div>
 
   <!-- 5 Benchmark Items -->
   <div id="benchmarkItems"></div>
 
-  <!-- 综合方向结果 -->
+  <!-- 綜合方向結果 -->
   <div class="result-card">
-    <div class="label">综合判断：面部主偏斜方向</div>
+    <div class="label">綜合判斷：面部主偏斜方向</div>
     <div class="direction-text" id="mainDirectionText">—</div>
-    <div class="sub" id="mainDirectionSub">请完成以上所有評估项</div>
+    <div class="sub" id="mainDirectionSub">請完成以上所有評估項</div>
   </div>
 
 </div>
 
 <div class="bottom-bar">
   <button class="btn btn-prev" onclick="window.location.href='overview.html'">← 上一頁</button>
-  <button class="btn btn-next" onclick="goNext()">下一頁 →</button>
+  <button class="btn btn-next" onclick="goNext()">下一步 →</button>
 </div>
 
 <script>
 const BENCHMARK_ITEMS = [
-  { key: 'face_size_diff', name: '脸大小差', options: [
-    { label: '左侧偏大', value: 'left' },
-    { label: '右侧偏大', value: 'right' },
-    { label: '无差异', value: 'none' }
+  { key: 'face_size_diff', name: '臉大小差', options: [
+    { label: '左側偏大', value: 'left' },
+    { label: '右側偏大', value: 'right' },
+    { label: '無差異', value: 'none' }
   ]},
-  { key: 'nasolabial_diff', name: '法令纹深浅', options: [
-    { label: '左侧更深', value: 'left' },
-    { label: '右侧更深', value: 'right' },
-    { label: '无差异', value: 'none' }
+  { key: 'nasolabial_diff', name: '法令紋深淺', options: [
+    { label: '左側更深', value: 'left' },
+    { label: '右側更深', value: 'right' },
+    { label: '無差異', value: 'none' }
   ]},
   { key: 'chin_shift', name: '下巴偏移方向', options: [
     { label: '偏左', value: 'left' },
     { label: '偏右', value: 'right' },
     { label: '居中', value: 'center' }
   ]},
-  { key: 'zygoma_prominence', name: '颧骨前凸度', options: [
-    { label: '左侧更凸', value: 'left' },
-    { label: '右侧更凸', value: 'right' },
-    { label: '无差异', value: 'none' }
+  { key: 'zygoma_prominence', name: '顴骨前凸度', options: [
+    { label: '左側更凸', value: 'left' },
+    { label: '右側更凸', value: 'right' },
+    { label: '無差異', value: 'none' }
   ]},
-  { key: 'face_main_direction', name: '面部整体偏斜方向（综合判断）', options: [
+  { key: 'face_main_direction', name: '面部整體偏斜方向（綜合判斷）', options: [
     { label: '偏左', value: 'left' },
     { label: '偏右', value: 'right' },
-    { label: '不明确', value: 'unclear' }
+    { label: '不明確', value: 'unclear' }
   ]}
 ];
 
-const DIRECTION_MAP = { left: '偏左', right: '偏右', none: '无差异', center: '居中', unclear: '不明确' };
+const DIRECTION_MAP = { left: '偏左', right: '偏右', none: '無差異', center: '居中', unclear: '不明確' };
 const BADGE_CLASS = { left: 'badge-left', right: 'badge-right', none: 'badge-none', center: 'badge-none', unclear: 'badge-none' };
 const DIR_BTN_CLASS = { left: 'selected-left', right: 'selected-right', none: 'selected-none', center: 'selected-none', unclear: 'selected-none' };
 
@@ -236,8 +236,6 @@ function selectDir(key, value) {
 }
 
 function updateMainDirection() {
-  // Determine main direction: if "face_main_direction" is set, use it directly
-  // Otherwise, analyze the other 4 items
   let mainDir = '';
   const faceSize = benchmarkData['face_size_diff'];
   const nasolabial = benchmarkData['nasolabial_diff'];
@@ -263,9 +261,9 @@ function updateMainDirection() {
 
   const setCount = Object.keys(benchmarkData).filter(k => benchmarkData[k]).length;
   if (setCount < 5) {
-    subEl.textContent = `已完成 ${setCount}/5 项`;
+    subEl.textContent = `已完成 ${setCount}/5 項`;
   } else {
-    subEl.textContent = '✅ 可进入下一頁';
+    subEl.textContent = '✅ 可進入下一步';
   }
 }
 
@@ -290,7 +288,7 @@ function saveData(silent = false) {
   assessment.faceMainDirection = mainDir;
   assessment.updatedAt = new Date().toISOString();
   localStorage.setItem('linn_current_assessment', JSON.stringify(assessment));
-  if (!silent) alert('✅ 面部偏斜基准已儲存');
+  if (!silent) alert('✅ 面部偏斜基準已儲存');
 }
 
 function saveAndExport() {

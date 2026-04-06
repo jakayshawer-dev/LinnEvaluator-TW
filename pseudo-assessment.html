@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>假性評估 - LINN 面部歪斜評估系统</title>
+  <title>假性評估 - LINN 面部歪斜評估系統</title>
   <style>
     :root {
       --green-primary: #2E7D32; --green-light: #4CAF50; --green-bg: #E8F5E9;
@@ -115,7 +115,7 @@
 <body>
 
 <div class="progress-bar">
-  <div class="step">步骤 4/5</div>
+  <div class="step">步驟 4/5</div>
   <div class="progress-dots">
     <div class="dot done">✓</div><div class="dot done">✓</div><div class="dot done">✓</div><div class="dot active"></div><div class="dot"></div>
   </div>
@@ -123,13 +123,13 @@
 </div>
 <div class="sub-progress" id="subProgress">第 1 部分（共2部分）</div>
 
-<div class="auto-save-badge" id="saveBadge">✓ 已自动儲存</div>
+<div class="auto-save-badge" id="saveBadge">✓ 已自動儲存</div>
 
 <div class="container">
 
   <div class="info-banner">
-    💡 <strong>评分规则：</strong>C=否→0分 | C=是，D=否→E×0.5 | C=是，D=是→1+E<br>
-    <span style="font-size:12px;color:var(--text-secondary)">D=该体态偏斜方向是否与面部主偏斜方向一致</span>
+    💡 <strong>評分規則：</strong>C=否→0分 | C=是，D=否→E×0.5 | C=是，D=是→1+E<br>
+    <span style="font-size:12px;color:var(--text-secondary)">D=該體態偏斜方向是否與面部主偏斜方向一致</span>
   </div>
 
   <!-- Part 1: Posture items 1-5 -->
@@ -141,11 +141,11 @@
   <div class="score-summary">
     <div>
       <div class="big-num" id="pseudoTotalScore">0</div>
-      <div class="label">假性总分</div>
+      <div class="label">假性總分</div>
     </div>
     <div>
       <div class="big-num" id="itemCount">0</div>
-      <div class="label">异常项</div>
+      <div class="label">異常項</div>
     </div>
     <div>
       <div class="big-num" id="mainFactors">—</div>
@@ -164,17 +164,17 @@
 // 10 pseudo assessment items
 const ITEMS = [
   // Part 1: Posture (6 items)
-  { id: 'pelvis_tilt', name: '骨盆侧倾', category: 'posture', desc: '骨盆在水平面内发生的偏斜，影响脊柱、下肢、肩膀位置' },
-  { id: 'pelvis_anteversion', name: '骨盆前倾', category: 'posture', desc: '骨盆前倾导致腰椎前屈，影响上半身姿势' },
-  { id: 'thoracic_scoliosis', name: '胸椎侧弯', category: 'posture', desc: '胸椎侧弯对上半身和面部的影响较大' },
-  { id: 'chest_collapse', name: '胸腔塌陷', category: 'posture', desc: '胸部前后方向的塌陷，影响胸腔支撑和整体体态' },
-  { id: 'neck_curvature', name: '颈部侧弯', category: 'posture', desc: '颈部侧弯影响颈椎的正常位置' },
-  { id: 'neck_rotation', name: '颈部旋转', category: 'posture', desc: '颈部旋转问题会导致颈部和面部的失衡' },
+  { id: 'pelvis_tilt', name: '骨盆側傾', category: 'posture', desc: '骨盆在水平面內發生的偏斜，影響脊柱、下肢、肩膀位置' },
+  { id: 'pelvis_anteversion', name: '骨盆前傾', category: 'posture', desc: '骨盆前傾導致腰椎前屈，影響上半身姿勢' },
+  { id: 'thoracic_scoliosis', name: '胸椎側彎', category: 'posture', desc: '胸椎側彎對上半身和面部的影響較大' },
+  { id: 'chest_collapse', name: '胸腔塌陷', category: 'posture', desc: '胸部前後方向的塌陷，影響胸腔支撐和整體體態' },
+  { id: 'neck_curvature', name: '頸部側彎', category: 'posture', desc: '頸部側彎影響頸椎的正常位置' },
+  { id: 'neck_rotation', name: '頸部旋轉', category: 'posture', desc: '頸部旋轉問題會導致頸部和面部的失衡' },
   // Part 2: Eye/Mouth (4 items)
-  { id: 'ocular_neck_reflex', name: '眶-颈反射', category: 'eye', desc: '眼睛运动和状态直接影响到颈部肌肉的反应' },
-  { id: 'chewing_lateral', name: '咀嚼偏侧', category: 'eye', desc: '长期单侧咀嚼的习惯，造成面部肌肉的紧张或不对称' },
-  { id: 'tmj_wisdom', name: '智齿 / TMJ', category: 'eye', desc: '智齿生长问题或颞颌关节问题导致咀嚼不对称' },
-  { id: 'cervical_proprioception', name: '颈椎本体感损伤', category: 'eye', desc: '颈部的神经和肌肉协调问题，导致位置感知异常' }
+  { id: 'ocular_neck_reflex', name: '眶-頸反射', category: 'eye', desc: '眼睛運動和狀態直接影響到頸部肌肉的反應' },
+  { id: 'chewing_lateral', name: '咀嚼偏側', category: 'eye', desc: '長期單側咀嚼的習慣，造成面部肌肉的緊張或不對稱' },
+  { id: 'tmj_wisdom', name: '智齒 / TMJ', category: 'eye', desc: '智齒生長問題或顳頜關節問題導致咀嚼不對稱' },
+  { id: 'cervical_proprioception', name: '頸椎本體感損傷', category: 'eye', desc: '頸部的神經和肌肉協調問題，導致位置感知異常' }
 ];
 
 const PART1 = ITEMS.slice(0, 6);
@@ -182,12 +182,12 @@ const PART2 = ITEMS.slice(6);
 const FACE_DIRECTION_OPTIONS = [
   { label: '偏左', value: 'left' },
   { label: '偏右', value: 'right' },
-  { label: '无/不适用', value: 'none' }
+  { label: '無/不適用', value: 'none' }
 ];
 const SEVERITY_OPTIONS = [
-  { label: '轻微（0分）', value: 0 },
+  { label: '輕微（0分）', value: 0 },
   { label: '中度（1分）', value: 1 },
-  { label: '明显（2分）', value: 2 }
+  { label: '明顯（2分）', value: 2 }
 ];
 
 let currentPart = 1;
@@ -217,27 +217,27 @@ function getScoreInfo(itemId) {
     const faceDir = assessment.faceMainDirection || 'unclear';
     const e = d.E || 0;
 
-    // 无/不适用：该项有异常但无明确方向，无法与面部比较，按E×0.5处理
+    // 無/不適用：該項有異常但無明確方向，無法與面部比較，按E×0.5處理
     if (d.D === 'none') {
       const score = e * 0.5;
-      return { score, formula: `D=无方向 → ${e}×0.5=${score}`, status: 'warning', faceDir };
+      return { score, formula: `D=無方向 → ${e}×0.5=${score}`, status: 'warning', faceDir };
     }
 
-    // 面部方向未确定时：无法判断一致，得分按E×0.5
+    // 面部方向未確定時：無法判斷一致，得分按E×0.5
     if (faceDir === 'unclear') {
       const score = e * 0.5;
-      return { score, formula: `⚠️面部方向未确定 → ${e}×0.5=${score}`, status: 'warning', faceDir };
+      return { score, formula: `⚠️面部方向未確定 → ${e}×0.5=${score}`, status: 'warning', faceDir };
     }
 
-    // 一致：与面部主偏斜方向相同
+    // 一致：與面部主偏斜方向相同
     if (d.D === faceDir) {
       const score = 1 + e;
-      return { score, formula: `✓与面部${faceDir==='left'?'偏左':'偏右'}一致 → 1+${e}=${score}`, status: 'consistent', faceDir };
+      return { score, formula: `✓與面部${faceDir==='left'?'偏左':'偏右'}一致 → 1+${e}=${score}`, status: 'consistent', faceDir };
     }
 
     // 不一致
     const score = e * 0.5;
-    return { score, formula: `✗与面部${faceDir==='left'?'偏左':'偏右'}不一致 → ${e}×0.5=${score}`, status: 'inconsistent', faceDir };
+    return { score, formula: `✗與面部${faceDir==='left'?'偏左':'偏右'}不一致 → ${e}×0.5=${score}`, status: 'inconsistent', faceDir };
   }
   return { score: 0, formula: '', status: 'none' };
 }
@@ -257,20 +257,20 @@ function renderPart(partItems, containerId) {
       </div>
       <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">${item.desc}</div>
 
-      <div class="field-label">C. 是否存在异常？</div>
+      <div class="field-label">C. 是否存在異常？</div>
       <div class="option-row">
         <div class="opt-btn" id="${item.id}_C_yes" onclick="setC('${item.id}','yes')">是</div>
         <div class="opt-btn" id="${item.id}_C_no" onclick="setC('${item.id}','no')">否</div>
       </div>
 
-      <div class="field-label" style="margin-top:12px;">D. 该体态向哪侧偏斜？</div>
+      <div class="field-label" style="margin-top:12px;">D. 該體態向哪側偏斜？</div>
       <div class="option-row">
         <div class="opt-btn" id="${item.id}_D_left" onclick="setD('${item.id}','left')">偏左</div>
         <div class="opt-btn" id="${item.id}_D_right" onclick="setD('${item.id}','right')">偏右</div>
-        <div class="opt-btn" id="${item.id}_D_none" onclick="setD('${item.id}','none')">无/不适用</div>
+        <div class="opt-btn" id="${item.id}_D_none" onclick="setD('${item.id}','none')">無/不適用</div>
       </div>
 
-      <div class="field-label" style="margin-top:12px;">E. 严重度</div>
+      <div class="field-label" style="margin-top:12px;">E. 嚴重度</div>
       <div class="severity-row">
         ${SEVERITY_OPTIONS.map(opt => `
           <div class="sev-btn" id="${item.id}_E_${opt.value}"
@@ -279,7 +279,7 @@ function renderPart(partItems, containerId) {
       </div>
 
       <input type="text" class="remark-input" id="${item.id}_remark"
-             placeholder="备注（选填）..."
+             placeholder="備註（選填）..."
              value="${pseudoData[item.id]?.remark || ''}"
              oninput="setRemark('${item.id}', this.value)">
     </div>
@@ -398,7 +398,7 @@ function nextPart() {
     document.getElementById('part1').style.display = 'none';
     document.getElementById('part2').style.display = 'block';
     document.getElementById('subProgress').textContent = '第 2 部分（共2部分）';
-    document.getElementById('nextBtn').textContent = '下一頁 →';
+    document.getElementById('nextBtn').textContent = '下一步 →';
     document.getElementById('prevBtn').textContent = '← 第1部分';
   } else {
     // Done with pseudo - go to true assessment

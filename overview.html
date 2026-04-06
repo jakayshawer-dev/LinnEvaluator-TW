@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>总览预判 - LINN 面部歪斜評估系统</title>
+  <title>總覽預判 - LINN 面部歪斜評估系統</title>
   <style>
     :root {
       --green-primary: #2E7D32; --green-light: #4CAF50; --green-bg: #E8F5E9;
@@ -146,11 +146,11 @@
 <body>
 
 <div class="progress-bar">
-  <div class="step">步骤 2/5</div>
+  <div class="step">步驟 2/5</div>
   <div class="progress-dots">
     <div class="dot done">✓</div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
-  <div class="title">总览预判</div>
+  <div class="title">總覽預判</div>
 </div>
 
 <div class="auto-save-badge" id="saveBadge">✓ 已儲存</div>
@@ -158,12 +158,12 @@
 <div class="container">
 
   <div class="notice-banner">
-    💡 <strong>页面定位：</strong>本页用于建立真假大小脸的总览倾向判断，仅作为预测，不直接替代最终综合结论。完成本页后，仍需继续完成假性模块与真性模块，系统才输出最终综合判定。
+    💡 <strong>頁面定位：</strong>本頁用於建立真假大小臉的總覽傾向判斷，僅作為預測，不直接替代最終綜合結論。完成本頁後，仍需繼續完成假性模組與真性模組，系統才輸出最終綜合判定。
   </div>
 
   <!-- Direction bar -->
   <div class="direction-bar">
-    <span class="label">📐 当前面部主偏斜方向</span>
+    <span class="label">📐 當前面部主偏斜方向</span>
     <span class="direction-badge dir-unclear" id="directionBadge">— 未評估</span>
   </div>
 
@@ -172,7 +172,7 @@
 
   <!-- Internal score display -->
   <div class="result-bar">
-    <div class="label">内部预判分（不公开，仅供評估师参考）</div>
+    <div class="label">內部預判分（不公開，僅供評估師參考）</div>
     <div class="result-scores">
       <div style="text-align:center;">
         <div class="big" id="pseudoPreviewScore">0</div>
@@ -183,92 +183,92 @@
         <div class="lbl">真性初分</div>
       </div>
     </div>
-    <div class="tendency" id="tendencyText">请完成全部7题</div>
+    <div class="tendency" id="tendencyText">請完成全部7題</div>
   </div>
 
 </div>
 
 <!-- Bottom fixed notice -->
 <div class="bottom-notice">
-  ⚠️ 本页结果为总览预判，不替代最终结论。请继续完成假性評估模块与真性評估模块。
+  ⚠️ 本頁結果為總覽預判，不替代最終結論。請繼續完成假性評估模組與真性評估模組。
 </div>
 
 <div class="bottom-bar">
   <button class="btn btn-prev" onclick="window.location.href='basic-info.html'">← 上一頁</button>
-  <button class="btn btn-next" onclick="goNext()">面部基准 →</button>
+  <button class="btn btn-next" onclick="goNext()">面部基準 →</button>
 </div>
 
 <script>
 const QUESTIONS = [
   {
     id: 'q1',
-    text: '头位调整至中立位后，面部左右不对称是否明显减轻？',
+    text: '頭位調整至中立位後，面部左右不對稱是否明顯減輕？',
     options: [
-      { label: 'A. 明显减轻', pseudo: 3, true: 0, type: 'p' },
-      { label: 'B. 轻度减轻', pseudo: 1, true: 1, type: 'mix' },
-      { label: 'C. 基本无变化', pseudo: 0, true: 3, type: 't' }
+      { label: 'A. 明顯減輕', pseudo: 3, true: 0, type: 'p' },
+      { label: 'B. 輕度減輕', pseudo: 1, true: 1, type: 'mix' },
+      { label: 'C. 基本無變化', pseudo: 0, true: 3, type: 't' }
     ],
-    hint: '重点观察眉眼线、鼻尖—颏尖中线、口角高低、双侧面部宽窄差。若头位调整后整体视觉偏差明显回落，更支持假性因素；若调整后差异仍稳定存在，更支持真性因素。'
+    hint: '重點觀察眉眼線、鼻尖—顎尖中線、口角高低、雙側面部寬窄差。若頭位調整後整體視覺偏差明顯回落，更支持假性因素；若調整後差異仍穩定存在，更支持真性因素。'
   },
   {
     id: 'q2',
-    text: '仰卧位下，面部左右不对称是否较站立位明显减轻？',
+    text: '仰臥位下，面部左右不對稱是否較站立位明顯減輕？',
     options: [
-      { label: 'A. 明显减轻', pseudo: 3, true: 0, type: 'p' },
-      { label: 'B. 轻度减轻', pseudo: 1, true: 1, type: 'mix' },
-      { label: 'C. 基本无变化', pseudo: 0, true: 3, type: 't' }
+      { label: 'A. 明顯減輕', pseudo: 3, true: 0, type: 'p' },
+      { label: 'B. 輕度減輕', pseudo: 1, true: 1, type: 'mix' },
+      { label: 'C. 基本無變化', pseudo: 0, true: 3, type: 't' }
     ],
-    hint: '仰卧位主要用于去除站立位的重力影响与部分头颈代偿干扰。若仰卧后不对称明显减轻，更支持假性；若仰卧后差异仍稳定存在，更支持真性。'
+    hint: '仰臥位主要用於去除站立位的重力影響與部分頭頸代償干擾。若仰臥後不對稱明顯減輕，更支持假性；若仰臥後差異仍穩定存在，更支持真性。'
   },
   {
     id: 'q3',
-    text: '动态表情状态下，面部左右不对称是否仍明显存在？',
+    text: '動態表情狀態下，面部左右不對稱是否仍明顯存在？',
     options: [
-      { label: 'A. 明显存在', pseudo: 0, true: 2, type: 't' },
-      { label: 'B. 轻度存在', pseudo: 0, true: 1, type: 't' },
-      { label: 'C. 不明显', pseudo: 1, true: 0, type: 'p' }
+      { label: 'A. 明顯存在', pseudo: 0, true: 2, type: 't' },
+      { label: 'B. 輕度存在', pseudo: 0, true: 1, type: 't' },
+      { label: 'C. 不明顯', pseudo: 1, true: 0, type: 'p' }
     ],
-    hint: '建议在自然说话、轻闭口、微笑、轻提口角等状态下观察。若动态状态下不对称仍明显存在，更支持真性中的肌肉募集差、神经控制差或已固定的结构差。'
+    hint: '建議在自然說話、輕閉口、微笑、輕提口角等狀態下觀察。若動態狀態下不對稱仍明顯存在，更支持真性中的肌肉募集差、神經控制差或已固定的結構差。'
   },
   {
     id: 'q4',
-    text: '在头位已调整至中立位的前提下，动态不对称是否仍持续存在？',
+    text: '在頭位已調整至中立位的前提下，動態不對稱是否仍持續存在？',
     options: [
       { label: 'A. 是', pseudo: 0, true: 2, type: 't' },
       { label: 'B. 否', pseudo: 2, true: 0, type: 'p' },
-      { label: 'C. 不确定', pseudo: 0, true: 0, type: 'none' }
+      { label: 'C. 不確定', pseudo: 0, true: 0, type: 'none' }
     ],
-    hint: '本题用于进一步排除单纯姿势干扰。若头位已调正而动态不对称仍存在，更支持真性；若头位调正后动态差异同步减轻，更支持假性。'
+    hint: '本題用於進一步排除單純姿勢干擾。若頭位已調正而動態不對稱仍存在，更支持真性；若頭位調正後動態差異同步減輕，更支持假性。'
   },
   {
     id: 'q5',
-    text: '触诊双侧咬肌、颞肌及相关软组织时，是否存在明确的厚度差、硬度差或募集差？',
+    text: '觸診雙側咬肌、顳肌及相關軟組織時，是否存在明確的厚度差、硬度差或募集差？',
     options: [
-      { label: 'A. 明显存在', pseudo: 0, true: 2, type: 't' },
-      { label: 'B. 轻度存在', pseudo: 0, true: 1, type: 't' },
-      { label: 'C. 无明显差异', pseudo: 1, true: 0, type: 'p' }
+      { label: 'A. 明顯存在', pseudo: 0, true: 2, type: 't' },
+      { label: 'B. 輕度存在', pseudo: 0, true: 1, type: 't' },
+      { label: 'C. 無明顯差異', pseudo: 1, true: 0, type: 'p' }
     ],
-    hint: '本题重点不是"看起来大小不同"，而是"摸起来是否存在稳定差异"。若存在明确厚度差、硬度差或一侧募集明显占优，更支持真性中的肌肉型、筋膜型或代偿型。'
+    hint: '本題重點不是"看起來大小不同"，而是"摸起來是否存在穩定差異"。若存在明確厚度差、硬度差或一側募集明顯佔優，更支持真性中的肌肉型、筋膜型或代償型。'
   },
   {
     id: 'q6',
-    text: '轻咬合或自然闭口状态下，上下中线偏斜、下巴偏移或闭口偏位是否稳定存在？',
+    text: '輕咬合或自然閉口狀態下，上下中線偏斜、下巴偏移或閉口偏位是否穩定存在？',
     options: [
-      { label: 'A. 明显存在', pseudo: 0, true: 2, type: 't' },
-      { label: 'B. 轻度存在', pseudo: 0, true: 1, type: 't' },
-      { label: 'C. 无明显偏斜', pseudo: 1, true: 0, type: 'p' }
+      { label: 'A. 明顯存在', pseudo: 0, true: 2, type: 't' },
+      { label: 'B. 輕度存在', pseudo: 0, true: 1, type: 't' },
+      { label: 'C. 無明顯偏斜', pseudo: 1, true: 0, type: 'p' }
     ],
-    hint: '本题重点观察咬合中线、下颏点位置、闭口路径是否长期稳定偏向同一侧。若上述偏斜稳定存在，更支持真性，尤其需警惕骨性参与度。'
+    hint: '本題重點觀察咬合中線、下顎點位置、閉口路徑是否長期穩定偏向同一側。若上述偏斜穩定存在，更支持真性，尤其需警惕骨性參與度。'
   },
   {
     id: 'q7',
-    text: '在站立位、坐位与仰卧位之间切换时，面部左右不对称是否均较稳定存在？',
+    text: '在站立位、坐位與仰臥位之間切換時，面部左右不對稱是否均較穩定存在？',
     options: [
-      { label: 'A. 稳定存在', pseudo: 0, true: 2, type: 't' },
+      { label: 'A. 穩定存在', pseudo: 0, true: 2, type: 't' },
       { label: 'B. 部分存在', pseudo: 1, true: 1, type: 'mix' },
-      { label: 'C. 不稳定 / 变化明显', pseudo: 2, true: 0, type: 'p' }
+      { label: 'C. 不穩定 / 變化明顯', pseudo: 2, true: 0, type: 'p' }
     ],
-    hint: '若不同体位下差异都较稳定，更支持真性结构差；若体位变化后差异起伏明显，更支持假性因素主导。'
+    hint: '若不同體位下差異都較穩定，更支持真性結構差；若體位變化後差異起伏明顯，更支持假性因素主導。'
   }
 ];
 
@@ -291,7 +291,7 @@ function renderQuestions() {
         `).join('')}
       </div>
       <div class="hint-toggle" id="hint_toggle_${q.id}" onclick="toggleHint('${q.id}')">
-        <span class="arrow">▶</span> 查看判定说明（内部参考）
+        <span class="arrow">▶</span> 查看判定說明（內部參考）
       </div>
       <div class="hint-content" id="hint_${q.id}">
         ${q.hint}
@@ -359,18 +359,18 @@ function updateScores() {
   document.getElementById('pseudoPreviewScore').textContent = pseudoTotal;
   document.getElementById('truePreviewScore').textContent = trueTotal;
 
-  let tendency = '请完成全部7题';
+  let tendency = '請完成全部7題';
   if (answeredCount === 7) {
     const diff = Math.abs(pseudoTotal - trueTotal);
     if (pseudoTotal >= trueTotal + 3) {
-      tendency = '◉ 假性倾向明显';
+      tendency = '◉ 假性傾向明顯';
     } else if (trueTotal >= pseudoTotal + 3) {
-      tendency = '◉ 真性倾向明显';
+      tendency = '◉ 真性傾向明顯';
     } else {
-      tendency = '◉ 真假混合倾向';
+      tendency = '◉ 真假混合傾向';
     }
   } else {
-    tendency = `已答 ${answeredCount}/7 题`;
+    tendency = `已答 ${answeredCount}/7 題`;
   }
   document.getElementById('tendencyText').textContent = tendency;
 
@@ -405,7 +405,7 @@ function saveData(silent = false) {
   assessment.overviewTrueScore = trueS;
   assessment.updatedAt = new Date().toISOString();
   localStorage.setItem('linn_current_assessment', JSON.stringify(assessment));
-  if (!silent) alert('✅ 总览预判已儲存');
+  if (!silent) alert('✅ 總覽預判已儲存');
 }
 
 function saveAndExport() {

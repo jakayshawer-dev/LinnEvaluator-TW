@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>真性評估 - LINN 面部歪斜評估系统</title>
+  <title>真性評估 - LINN 面部歪斜評估系統</title>
   <style>
     :root {
       --green-primary: #2E7D32; --green-light: #4CAF50; --green-bg: #E8F5E9;
@@ -52,7 +52,7 @@
     .badge-中度 { background: #FFF3E0; color: #E65100; }
     .badge-轻度 { background: #FFFDE7; color: #F9A825; }
     .badge-否 { background: #EEE; color: #757575; }
-    .badge-未评 { background: #F5F5F5; color: #BDBDBD; }
+    .badge-未評 { background: #F5F5F5; color: #BDBDBD; }
 
     /* Direction row */
     .dir-section {
@@ -130,7 +130,7 @@
 <body>
 
 <div class="progress-bar">
-  <div class="step">步骤 5/5</div>
+  <div class="step">步驟 5/5</div>
   <div class="progress-dots">
     <div class="dot done">✓</div><div class="dot done">✓</div><div class="dot done">✓</div><div class="dot done">✓</div><div class="dot active"></div>
   </div>
@@ -141,8 +141,8 @@
 
 <div class="container">
   <div class="info-banner">
-    💡 <strong>评分规则：</strong>每型先判断偏斜方向，再通过5个子问题验证。<br>
-    子问题答"是"≥3个 = 高度符合(3分)；2个 = 中度(2分)；1个 = 轻度(1分)；0个 = 否(0分)
+    💡 <strong>評分規則：</strong>每型先判斷偏斜方向，再透過5個子問題驗證。<br>
+    子問題答"是"≥3個 = 高度符合(3分)；2個 = 中度(2分)；1個 = 輕度(1分)；0個 = 否(0分)
   </div>
 
   <div id="typeCards"></div>
@@ -150,59 +150,59 @@
 
 <div class="bottom-bar">
   <button class="btn btn-prev" onclick="window.location.href='pseudo-assessment.html'">← 上一頁</button>
-  <button class="btn btn-next" onclick="goResult()">查看结果 →</button>
+  <button class="btn btn-next" onclick="goResult()">查看結果 →</button>
 </div>
 
 <script>
-// 每种类型的子问题配置
+// 每種類型的子問題配置
 const SUB_QUESTIONS = {
   muscle: [
-    '是否存在单侧咀嚼肌/翼内肌的明显肥厚？',
-    '下颌角外扩程度是否明显？',
-    '口角高度不对称是否明显？',
-    '动态表情时是否一侧控制力明显差？',
-    '触诊时是否一侧肌肉张力/紧绷感更明显？'
+    '是否存在單側咀嚼肌/翼內肌的明顯肥厚？',
+    '下頜角外擴程度是否明顯？',
+    '口角高度不對稱是否明顯？',
+    '動態表情時是否一側控制力明顯差？',
+    '觸診時是否一側肌肉張力/緊繃感更明顯？'
   ],
   fascial: [
-    '是否有一侧苹果肌明显高于另一侧？',
-    '颧骨区是否呈现被拉扯/斜向拖拽感？',
-    '面部皮肤紧致度是否存在明显差异？',
-    '颈部或锁骨上部是否存在筋膜紧张感？',
-    '是否存在面部软组织挤压或积聚现象？'
+    '是否有一側蘋果肌明顯高於另一側？',
+    '顴骨區是否呈現被拉扯/斜向拖曳感？',
+    '面部皮膚緊緻度是否存在明顯差異？',
+    '頸部或鎖骨上部是否存在筋膜緊張感？',
+    '是否存在面部軟組織擠壓或積聚現象？'
   ],
   compensatory: [
-    '是否有一侧肌肉明显过度代偿？',
-    '下巴是否有前突或后缩现象？',
-    '头位是否存在明显前伸或后仰？',
-    '面部是否一侧皮肤松弛、另一侧紧绷？',
-    '肩颈是否存在过度代偿的肌肉活跃？'
+    '是否有一側肌肉明顯過度代償？',
+    '下巴是否有前突或後縮現象？',
+    '頭位是否存在明顯前伸或後仰？',
+    '面部是否一側皮膚鬆弛、另一側緊繃？',
+    '肩頸是否存在過度代償的肌肉活躍？'
   ],
   bone: [
-    '面部骨架是否存在明显骨性不对称？',
-    '颞下颌关节是否存在明显压痛或错位？',
-    '下颌角/颧骨是否一侧突出、另一侧内凹？',
-    '触诊时是否可感知明显骨性硬度差或错位？',
-    '面部中线在动态时是否明显不稳定/偏移？'
+    '面部骨架是否存在明顯骨性不對稱？',
+    '顳下頜關節是否存在明顯壓痛或錯位？',
+    '下頜角/顴骨是否一側突出、另一側內凹？',
+    '觸診時是否可感知明顯骨性硬度差或錯位？',
+    '面部中線在動態時是否明顯不穩定/偏移？'
   ],
   nerve: [
-    '动态表情时是否一侧面部明显迟缓？',
-    '眼睑闭合是否一侧明显不全/眼裂较大？',
-    '面部皮肤触诊温度或感觉是否存在差异？',
-    '咀嚼/发音时是否存在明显不协调？',
-    '表情时是否一侧肌肉反应过度或完全缺失？'
+    '動態表情時是否一側面部明顯遲緩？',
+    '眼瞼閉合是否一側明顯不全/眼裂較大？',
+    '面部皮膚觸診溫度或感覺是否存在差異？',
+    '咀嚼/發音時是否存在明顯不協調？',
+    '表情時是否一側肌肉反應過度或完全缺失？'
   ]
 };
 
 const TYPES = [
-  { id: 'muscle', name: '肌肉型', desc: '面部肌肉发育或使用不对称导致的大小脸，如单侧咬肌肥大、单侧面部表情肌力量不平衡等。' },
-  { id: 'fascial', name: '筋膜型', desc: '面部筋膜层张力不均导致的不对称，筋膜紧张侧更紧绷、更小；另一侧更松垮、显得更大。' },
-  { id: 'compensatory', name: '代偿型', desc: '因其他部位问题引发的面部代偿反应，如牙齿咬合偏侧、单侧咀嚼习惯、视力不平衡等导致。' },
-  { id: 'bone', name: '骨性型', desc: '面部骨骼结构性问题导致的不对称，如颧骨发育不一致、下颌骨偏斜、颌骨不对称等结构性差异。' },
-  { id: 'nerve', name: '神经型', desc: '面部神经功能问题导致的不对称，如面神经某支张力过高或功能亢进，导致双侧面部表情不一致。' }
+  { id: 'muscle', name: '肌肉型', desc: '面部肌肉發育或使用不對稱導致的大小臉，如單側咬肌肥大、單側面部表情肌力量不平衡等。' },
+  { id: 'fascial', name: '筋膜型', desc: '面部筋膜層張力不均導致的不對稱，筋膜緊張側更緊繃、更小；另一側更鬆垮、顯得更大。' },
+  { id: 'compensatory', name: '代償型', desc: '因其他部位問題引發的面部代償反應，如牙齒咬合偏側、單側咀嚼習慣、視力不平衡等導致。' },
+  { id: 'bone', name: '骨性型', desc: '面部骨骼結構性問題導致的不對稱，如顴骨發育不一致、下頜骨偏斜、頜骨不對稱等結構性差異。' },
+  { id: 'nerve', name: '神經型', desc: '面部神經功能問題導致的不對稱，如面神經某支張力過高或功能亢進，導致雙側面部表情不一致。' }
 ];
 
-const FIT_LABELS = ['否', '轻度', '中度', '高度符合'];
-const FIT_BADGES = ['badge-否', 'badge-轻度', 'badge-中度', 'badge-高度'];
+const FIT_LABELS = ['否', '輕度', '中度', '高度符合'];
+const FIT_BADGES = ['badge-否', 'badge-輕度', 'badge-中度', 'badge-高度'];
 
 let trueData = {};
 let saveTimeout;
@@ -249,21 +249,21 @@ function renderTypes() {
           <div class="max">最高3分</div>
         </div>
       </div>
-      <div class="type-result-badge ${fitLevel !== null ? FIT_BADGES[fitLevel] : 'badge-未评'}" id="badge_${t.id}">
-        ${fitLevel !== null ? FIT_LABELS[fitLevel] + '（' + score + '分）' : '请先完成方向和子问题'}
+      <div class="type-result-badge ${fitLevel !== null ? FIT_BADGES[fitLevel] : 'badge-未評'}" id="badge_${t.id}">
+        ${fitLevel !== null ? FIT_LABELS[fitLevel] + '（' + score + '分）' : '請先完成方向和子問題'}
       </div>
       <div class="type-desc">${t.desc}</div>
 
       <div class="dir-section">
-        <div class="dir-label">① 偏斜方向（哪侧有问题？）</div>
+        <div class="dir-label">① 偏斜方向（哪側有問題？）</div>
         <div class="dir-row">
           <div class="dir-btn ${d.direction === 'left' ? 'selected-left' : ''}" id="${t.id}_dir_left" onclick="setDir('${t.id}','left')">偏左</div>
           <div class="dir-btn ${d.direction === 'right' ? 'selected-right' : ''}" id="${t.id}_dir_right" onclick="setDir('${t.id}','right')">偏右</div>
-          <div class="dir-btn ${d.direction === 'na' ? 'selected-na' : ''}" id="${t.id}_dir_na" onclick="setDir('${t.id}','na')">不适用</div>
+          <div class="dir-btn ${d.direction === 'na' ? 'selected-na' : ''}" id="${t.id}_dir_na" onclick="setDir('${t.id}','na')">不適用</div>
         </div>
       </div>
 
-      <div class="sub-q-header">② 验证问题（该类型存在的证据）</div>
+      <div class="sub-q-header">② 驗證問題（該類型存在的證據）</div>
       ${subQs.map((q, qi) => `
         <div class="sub-q-item">
           <div class="sub-q-num">${qi + 1}</div>
@@ -315,8 +315,8 @@ function updateTypeScore(typeId) {
     badge.textContent = FIT_LABELS[fitLevel] + '（' + score + '分）';
     badge.className = 'type-result-badge ' + FIT_BADGES[fitLevel];
   } else {
-    badge.textContent = '请先完成方向和子问题';
-    badge.className = 'type-result-badge badge-未评';
+    badge.textContent = '請先完成方向和子問題';
+    badge.className = 'type-result-badge badge-未評';
   }
 }
 
