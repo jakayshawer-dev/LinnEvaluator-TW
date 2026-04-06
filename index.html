@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +59,7 @@
 <div class="header">
   <div class="logo-area">🌿</div>
   <h1>LINN 面部歪斜評估系统</h1>
-  <p>专业版 · 真假大小脸評估工具</p>
+  <p>專業版 · 真假大小臉評估工具</p>
 </div>
 
 <div class="container">
@@ -68,18 +68,18 @@
     <div class="error-msg" id="errorMsg"></div>
     <form id="loginForm">
       <div class="form-group">
-        <label>邮箱地址</label>
-        <input type="email" id="email" placeholder="请输入邮箱" required autocomplete="email">
+        <label>郵箱地址</label>
+        <input type="email" id="email" placeholder="請輸入郵箱" required autocomplete="email">
       </div>
       <div class="form-group">
-        <label>密码</label>
-        <input type="password" id="password" placeholder="请输入密码" required autocomplete="current-password">
+        <label>密碼</label>
+        <input type="password" id="password" placeholder="請輸入密碼" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn btn-primary">登 录</button>
-      <button type="button" class="btn-ghost" id="registerBtn">📝 申请評估师账号</button>
+      <button type="button" class="btn-ghost" id="registerBtn">📝 申請評估師賬號</button>
     </form>
     <div class="contact-info">
-      学习&合作联系<br>
+      學習&合作聯繫<br>
       WeChat: <strong>LinnChang2017</strong><br>
       Instagram: <a href="#">LinnYing_Aesthetic</a>
     </div>
@@ -120,17 +120,17 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   try {
     const records = await supabaseFetch('assessors', { filters: { email } });
     if (!records || records.length === 0) {
-      showError('该邮箱未註冊，请先申請帳號');
+      showError('該郵箱未註冊，請先申請賬號');
       return;
     }
     const assessor = records[0];
     if (assessor.status && assessor.status !== '已激活') {
-      showError('账号尚未开通，请聯繫管理員 WeChat: LinnChang2017');
+      showError('賬號尚未開通，請聯繫管理員 WeChat: LinnChang2017');
       return;
     }
     const hash = await hashPassword(password);
     if (assessor.password !== hash) {
-      showError('密码错误');
+      showError('密碼錯誤');
       return;
     }
     localStorage.setItem('linn_assessor', JSON.stringify({
@@ -142,7 +142,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     localStorage.removeItem('linn_guest_mode');
     window.location.href = 'clients.html';
   } catch (err) {
-    showError('登錄失败：' + err.message);
+    showError('登錄失敗：' + err.message);
   }
 });
 

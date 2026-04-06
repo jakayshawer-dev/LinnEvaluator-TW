@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>申请評估师账号 - LINN 面部歪斜評估系统</title>
+  <title>申請評估師賬號 - LINN 面部歪斜評估系统</title>
   <style>
     :root {
       --green-primary: #2E7D32; --green-light: #4CAF50; --green-bg: #E8F5E9;
@@ -90,7 +90,7 @@
 <div class="header">
   <div class="logo">🌿</div>
   <h1>LINN 面部歪斜評估系统</h1>
-  <p>专业版 · 評估师账号申请</p>
+  <p>專業版 · 評估師賬號申請</p>
 </div>
 
 <div class="container">
@@ -98,52 +98,52 @@
   <!-- Register Form -->
   <div class="card" id="registerCard">
     <h2>申請帳號</h2>
-    <div class="sub">填写以下信息，提交后聯繫管理員开通账号</div>
+    <div class="sub">填寫以下資訊，提交後聯繫管理員開通賬號</div>
     <div class="error-msg" id="errorMsg"></div>
     <form id="registerForm" onsubmit="return false;">
       <div class="form-group">
         <label>姓名 *</label>
-        <input type="text" id="nameInput" placeholder="请输入真实姓名" required>
+        <input type="text" id="nameInput" placeholder="請輸入真實姓名" required>
       </div>
       <div class="form-group">
-        <label>邮箱地址 *</label>
-        <input type="email" id="emailInput" placeholder="用于登錄系统" required>
-        <div class="hint">账号开通后会收到通知（请确保邮箱正确）</div>
+        <label>郵箱地址 *</label>
+        <input type="email" id="emailInput" placeholder="用於登錄系統" required>
+        <div class="hint">賬號開通後會收到通知（請確保郵箱正確）</div>
       </div>
       <div class="form-group">
-        <label>设置密码 *</label>
-        <input type="password" id="passwordInput" placeholder="至少6位密码" minlength="6" required>
+        <label>設置密碼 *</label>
+        <input type="password" id="passwordInput" placeholder="至少6位密碼" minlength="6" required>
       </div>
       <div class="form-group">
         <label>手机/微信（选填）</label>
-        <input type="text" id="phoneInput" placeholder="方便管理员联系你">
+        <input type="text" id="phoneInput" placeholder="方便管理員聯繫你">
         <div class="hint">可不填</div>
       </div>
-      <button class="btn btn-primary" id="submitBtn" onclick="doSubmit()">提交申请</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="doSubmit()">提交申請</button>
       <button class="btn btn-ghost" onclick="window.location.href='index.html'">已有帳號？登錄</button>
     </form>
     <div class="divider"></div>
     <div class="note">
-      📋 <strong>开通流程：</strong><br>
-      1. 填写信息并提交<br>
+      📋 <strong>開通流程：</strong><br>
+      1. 填寫資訊並提交<br>
       2. 聯繫管理員 WeChat: <strong>LinnChang2017</strong><br>
-      3. 管理员开通后你可登錄系统
+      3. 管理員開通後你可登錄系統
     </div>
   </div>
 
   <!-- Success State -->
   <div class="success-card" id="successCard">
     <div class="icon">✅</div>
-    <h2>申请已提交！</h2>
-    <p>请复制下方信息，发给管理员开通账号：</p>
+    <h2>申請已提交！</h2>
+    <p>請複製下方資訊，發給管理員開通賬號：</p>
     <div id="shareText" style="background:#FFF;border:2px dashed #CCC;border-radius:8px;padding:12px;font-size:13px;margin:14px 0;white-space:pre-wrap;line-height:1.7;user-select:all;"></div>
-    <button class="btn btn-primary" id="copyBtn" onclick="copyAndShare()">📋 复制註冊信息</button>
-    <p style="font-size:12px;color:#757575;margin-top:8px;">复制后打开微信，粘贴发送给 <strong>LinnChang2017</strong></p>
-    <button class="btn btn-ghost" onclick="window.location.href='index.html'" style="margin-top:10px;">返回登錄页</button>
+    <button class="btn btn-primary" id="copyBtn" onclick="copyAndShare()">📋 複製註冊資訊</button>
+    <p style="font-size:12px;color:#757575;margin-top:8px;">複製後打開微信，粘貼發送給 <strong>LinnChang2017</strong></p>
+    <button class="btn btn-ghost" onclick="window.location.href='index.html'" style="margin-top:10px;">返回登錄頁</button>
   </div>
 
   <div class="contact-note">
-    学习&合作联系<br>
+    學習&合作聯繫<br>
     WeChat: <strong>LinnChang2017</strong><br>
     Instagram: <a href="#">LinnYing_Aesthetic</a>
   </div>
@@ -190,10 +190,10 @@ function copyAndShare() {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
       const btn = document.getElementById('copyBtn');
-      btn.textContent = '✅ 已复制到剪贴板！';
+      btn.textContent = '✅ 已複製到剪貼板！';
       btn.style.background = 'var(--green-primary)';
       setTimeout(() => {
-        btn.textContent = '📋 复制註冊信息';
+        btn.textContent = '📋 複製註冊資訊';
         btn.style.background = '';
       }, 2500);
     });
@@ -214,9 +214,9 @@ async function doSubmit() {
   const password = document.getElementById('passwordInput').value;
   const phone = document.getElementById('phoneInput').value.trim();
 
-  if (!name) { showError('请输入姓名'); return; }
-  if (!email) { showError('请输入邮箱'); return; }
-  if (!password || password.length < 6) { showError('密码至少6位'); return; }
+  if (!name) { showError('請輸入姓名'); return; }
+  if (!email) { showError('請輸入郵箱'); return; }
+  if (!password || password.length < 6) { showError('密碼至少6位'); return; }
 
   // Check if API is configured
   const btn = document.getElementById('submitBtn');
@@ -227,9 +227,9 @@ async function doSubmit() {
     // Check if email already registered in Supabase
     const existing = await supabaseFetch('assessors', { filters: { email } });
     if (existing && existing.length > 0) {
-      showError('该邮箱已被註冊，请聯繫管理員或使用其他邮箱');
+      showError('該郵箱已被註冊，請聯繫管理員或使用其他郵箱');
       btn.disabled = false;
-      btn.textContent = '提交申请';
+      btn.textContent = '提交申請';
       return;
     }
 
@@ -251,17 +251,17 @@ async function doSubmit() {
 
 姓名：${name}
 邮箱：${email}
-手机/微信：${phone || '未填写'}
-申请时间：${new Date().toLocaleString('zh-CN')}
+手机/微信：${phone || '未填寫'}
+申請時間：${new Date().toLocaleString('zh-TW')}
 
-请登錄后台开通账号。`;
+請登錄後台開通賬號。`;
       document.getElementById('shareText').textContent = msg;
       document.getElementById('registerCard').style.display = 'none';
       document.getElementById('successCard').style.display = 'block';
   } catch (e) {
-    showError('提交失败：' + e.message);
+    showError('提交失敗：' + e.message);
     btn.disabled = false;
-    btn.textContent = '提交申请';
+    btn.textContent = '提交申請';
   }
 }
 </script>

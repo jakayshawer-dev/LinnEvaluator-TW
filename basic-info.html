@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,7 +82,7 @@
 
 <div class="container">
   <div class="info-card" style="border-left: 4px solid var(--green-primary);">
-    <div class="client-name-display" id="clientName">加载中...</div>
+    <div class="client-name-display" id="clientName">載入中...</div>
     <div class="client-meta-display" id="clientMeta"></div>
   </div>
 
@@ -90,7 +90,7 @@
   <div class="info-card">
     <div class="form-grid">
       <div class="form-group">
-        <label>評估师</label>
+        <label>評估師</label>
         <input type="text" id="assessorName" readonly style="background:#EEE;">
       </div>
       <div class="form-group">
@@ -124,16 +124,16 @@
         <input type="text" id="clientJob" placeholder="職業">
       </div>
       <div class="form-group full">
-        <label>主诉 / 来访目的</label>
-        <textarea id="clientComplaint" placeholder="请描述客戶的主要诉求或困扰..."></textarea>
+        <label>主訴 / 來訪目的</label>
+        <textarea id="clientComplaint" placeholder="請描述客戶的主要訴求或困扰..."></textarea>
       </div>
     </div>
   </div>
 
-  <div class="section-title">📝 备注</div>
+  <div class="section-title">📝 備註</div>
   <div class="info-card">
     <div class="form-group full">
-      <textarea id="remark" placeholder="其他备注信息（选填）..." style="min-height:100px;"></textarea>
+      <textarea id="remark" placeholder="其他備註資訊（選填）..." style="min-height:100px;"></textarea>
     </div>
   </div>
 </div>
@@ -144,7 +144,7 @@
 </div>
 
 <script>
-const ASSESSOR_NAME = localStorage.getItem('linn_assessor_name') || '演示評估师';
+const ASSESSOR_NAME = localStorage.getItem('linn_assessor_name') || '演示評估師';
 const SUPABASE_URL = 'https://uyktwvnllouhvovqpnrd.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5a3R3dm5sbG91aHZvdnFwbnJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzMDAwNzgsImV4cCI6MjA5MDg3NjA3OH0.V6M9zBZekUHvJ7Xz9kge0_cqBbMbX-2MxUl1rWhxt-0';
 
@@ -191,7 +191,7 @@ function loadAssessmentData() {
 async function loadClient() {
   if (!clientId || clientId.startsWith('demo') || clientId === 'new') {
     document.getElementById('clientName').textContent = '新客戶';
-    document.getElementById('clientMeta').textContent = '新建档案';
+    document.getElementById('clientMeta').textContent = '新建檔案';
     document.getElementById('clientNameInput').value = '';
     return;
   }
@@ -200,7 +200,7 @@ async function loadClient() {
     if (clients && clients.length > 0) {
       const c = clients[0];
       document.getElementById('clientName').textContent = c.name;
-      document.getElementById('clientMeta').textContent = `${c.gender || ''} ${c.age ? c.age + '岁' : ''} · ${c.assessor || ''}`;
+      document.getElementById('clientMeta').textContent = `${c.gender || ''} ${c.age ? c.age + '歲' : ''} · ${c.assessor || ''}`;
       document.getElementById('clientNameInput').value = c.name || '';
       document.getElementById('clientGender').value = c.gender || '';
       document.getElementById('clientAge').value = c.age || '';
@@ -259,7 +259,7 @@ function saveAndExport() {
 }
 
 function goNext() {
-  // 只儲存到本地，不请求网络，跳转前确保表单数据进入 localStorage
+  // 只儲存到本地，不請求網絡，跳转前确保表单数据进入 localStorage
   saveData(true);
   window.location.href = 'overview.html' + (clientId ? '?client=' + clientId : '');
 }
